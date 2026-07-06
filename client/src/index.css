@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode: warm ivory, bronze accent */
+  --fc-canvas: 247 244 238;      /* #F7F4EE */
+  --fc-surface: 255 255 255;
+  --fc-raised: 251 249 244;
+  --fc-edge: 224 218 204;
+  --fc-ink: 26 34 51;            /* #1A2233 */
+  --fc-muted: 96 104 120;
+  --fc-accent: 156 107 31;       /* bronze #9C6B1F */
+  --fc-accent-soft: 212 165 55;
+  --fc-success: 21 143 92;       /* #158F5C */
+  --fc-danger: 190 54 54;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark mode: deep navy, amber/gold accent */
+  --fc-canvas: 11 18 32;         /* #0B1220 */
+  --fc-surface: 17 26 44;        /* #111A2C */
+  --fc-raised: 24 35 57;
+  --fc-edge: 42 55 82;
+  --fc-ink: 235 231 219;         /* warm off-white */
+  --fc-muted: 139 147 163;
+  --fc-accent: 212 165 55;       /* amber/gold #D4A537 */
+  --fc-accent-soft: 243 210 122;
+  --fc-success: 31 170 110;      /* #1FAA6E */
+  --fc-danger: 232 93 93;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+  position: relative;
+}
+
+/* Embossed guilloche currency pattern — interlocking rosette arcs, 3–5% opacity */
+.fc-guilloche {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23D4A537' stroke-width='0.7'%3E%3Ccircle cx='110' cy='110' r='96'/%3E%3Ccircle cx='110' cy='110' r='78'/%3E%3Ccircle cx='110' cy='110' r='60'/%3E%3Ccircle cx='110' cy='110' r='42'/%3E%3Ccircle cx='0' cy='0' r='96'/%3E%3Ccircle cx='220' cy='0' r='96'/%3E%3Ccircle cx='0' cy='220' r='96'/%3E%3Ccircle cx='220' cy='220' r='96'/%3E%3Ccircle cx='0' cy='0' r='60'/%3E%3Ccircle cx='220' cy='0' r='60'/%3E%3Ccircle cx='0' cy='220' r='60'/%3E%3Ccircle cx='220' cy='220' r='60'/%3E%3Cellipse cx='110' cy='110' rx='104' ry='36' transform='rotate(30 110 110)'/%3E%3Cellipse cx='110' cy='110' rx='104' ry='36' transform='rotate(90 110 110)'/%3E%3Cellipse cx='110' cy='110' rx='104' ry='36' transform='rotate(150 110 110)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Film-grain overlay via SVG turbulence noise */
+.fc-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .fc-card {
+    @apply rounded-2xl border border-edge bg-surface shadow-card;
+  }
+
+  .fc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-gradient px-6 py-3
+      font-semibold text-[#221602] transition hover:brightness-110 active:brightness-95
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100;
+  }
+
+  .fc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-edge bg-surface px-6 py-3
+      font-semibold text-ink transition hover:border-accent/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .fc-input {
+    @apply w-full rounded-xl border border-edge bg-raised px-4 py-3 text-ink outline-none transition
+      placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/30;
+  }
+
+  .fc-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .fc-error {
+    @apply mt-1 text-sm text-danger;
+  }
+
+  .fc-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-muted;
+  }
+}
+
+/* Range slider styled to the gold accent */
+input[type='range'].fc-range {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full;
+  background: linear-gradient(
+    to right,
+    rgb(var(--fc-accent)) 0%,
+    rgb(var(--fc-accent)) var(--fill, 50%),
+    rgb(var(--fc-edge)) var(--fill, 50%),
+    rgb(var(--fc-edge)) 100%
+  );
+}
+input[type='range'].fc-range::-webkit-slider-thumb {
+  @apply h-5 w-5 appearance-none rounded-full border-2 border-canvas;
+  background: linear-gradient(135deg, #f3d27a, #d4a537 55%, #9c6b1f);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+}
+input[type='range'].fc-range::-moz-range-thumb {
+  @apply h-5 w-5 rounded-full border-2 border-canvas;
+  background: linear-gradient(135deg, #f3d27a, #d4a537 55%, #9c6b1f);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+}
+
+@keyframes fc-pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+.fc-pulse-dot { animation: fc-pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes fc-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fc-rise { animation: fc-rise 0.45s ease-out both; }
