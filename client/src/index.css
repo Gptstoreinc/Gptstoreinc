@@ -129,3 +129,134 @@ input[type='range'].fc-range::-moz-range-thumb {
   to { opacity: 1; transform: translateY(0); }
 }
 .fc-rise { animation: fc-rise 0.45s ease-out both; }
+
+/* ---------- Advanced finance FX layer ---------- */
+
+/* Gold shimmer sweep across gradient surfaces (buttons, foil text) */
+@keyframes fc-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.fc-foil {
+  background: linear-gradient(
+    110deg,
+    #9c6b1f 0%,
+    #d4a537 28%,
+    #f3d27a 46%,
+    #fff3cf 50%,
+    #f3d27a 54%,
+    #d4a537 72%,
+    #9c6b1f 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fc-shimmer 5.5s linear infinite;
+}
+.fc-btn-primary { position: relative; overflow: hidden; }
+.fc-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.45) 50%, transparent 60%);
+  background-size: 220% auto;
+  animation: fc-shimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Slow-rotating guilloche rosettes behind the hero */
+@keyframes fc-spin-slow { to { transform: rotate(360deg); } }
+.fc-rosette { animation: fc-spin-slow 120s linear infinite; transform-origin: center; }
+.fc-rosette-rev { animation: fc-spin-slow 90s linear infinite reverse; transform-origin: center; }
+
+/* Aurora gradient blobs */
+@keyframes fc-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, -6%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+}
+.fc-aurora { animation: fc-drift 18s ease-in-out infinite; will-change: transform; }
+
+/* Funding ticker marquee */
+@keyframes fc-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.fc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fc-marquee 40s linear infinite;
+}
+.fc-marquee:hover .fc-marquee-track { animation-play-state: paused; }
+
+/* Scroll-reveal */
+.fc-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fc-reveal.is-visible { opacity: 1; transform: none; }
+
+/* Holographic advance card */
+.fc-holo-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgb(243 210 122 / 0.16), transparent 50%),
+    linear-gradient(145deg, #101a30 0%, #0b1220 55%, #16213a 100%);
+  border: 1px solid rgb(212 165 55 / 0.35);
+  box-shadow:
+    0 30px 60px -24px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(243 210 122 / 0.25);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+.fc-holo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgb(243 210 122 / 0.14) 48%, rgb(255 255 255 / 0.1) 52%, transparent 65%);
+  background-size: 220% auto;
+  animation: fc-shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Gradient-edged glass panel */
+.fc-glass {
+  position: relative;
+  border-radius: 1rem;
+  background: rgb(var(--fc-surface) / 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.fc-glass::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgb(243 210 122 / 0.55), rgb(212 165 55 / 0.12) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Floating particle glyphs (coins/bolts) */
+@keyframes fc-float-up {
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  8% { opacity: var(--fc-particle-opacity, 0.5); }
+  92% { opacity: var(--fc-particle-opacity, 0.5); }
+  100% { transform: translateY(-8vh) rotate(340deg); opacity: 0; }
+}
+.fc-particle {
+  position: absolute;
+  bottom: 0;
+  animation: fc-float-up linear infinite;
+  will-change: transform;
+  color: rgb(var(--fc-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-foil, .fc-btn-primary::after, .fc-rosette, .fc-rosette-rev, .fc-aurora,
+  .fc-marquee-track, .fc-particle, .fc-holo-card::before, .fc-pulse-dot {
+    animation: none !important;
+  }
+  .fc-reveal { opacity: 1; transform: none; transition: none; }
+}

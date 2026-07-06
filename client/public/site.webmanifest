@@ -1,0 +1,12 @@
+{
+  "name": "Flash Cash — Cash Advances, Instantly",
+  "short_name": "Flash Cash",
+  "description": "Demo cash-advance app: up to $500 with no hard credit pull, one flat fee, zero interest.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    { "src": "/flash-cash-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

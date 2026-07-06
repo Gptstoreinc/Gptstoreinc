@@ -45,6 +45,46 @@ app.get('/api/stats/funded-week', (_req, res) => {
   res.json({ fundedThisWeek: 1187 + (dayOfYear % 97) + row.n });
 });
 
+// First-party funnel analytics sink (UTM attribution + A/B variant + event).
+// Nothing personal is accepted — just the anonymous visitor token the client
+// minted for itself.
+app.post('/api/track', (req, res) => {
+  const { event, visitor, variant, path: pagePath, utm, props } = req.body ?? {};
+  if (!event || typeof event !== 'string') return res.status(400).json({ error: 'event required' });
+  db.prepare(
+    'INSERT INTO marketing_events (visitor, event, variant, path, utm_source, utm_medium, utm_campaign, props) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).run(
+    String(visitor ?? '').slice(0, 64) || null,
+    event.slice(0, 64),
+    String(variant ?? '').slice(0, 32) || null,
+    String(pagePath ?? '').slice(0, 256) || null,
+    utm?.source?.slice(0, 80) ?? null,
+    utm?.medium?.slice(0, 80) ?? null,
+    utm?.campaign?.slice(0, 80) ?? null,
+    props ? JSON.stringify(props).slice(0, 2000) : null
+  );
+  res.status(204).end();
+});
+
+// Simple funnel rollup for the demo: events by name + variant.
+app.get('/api/track/summary', (_req, res) => {
+  const rows = db
+    .prepare('SELECT event, variant, COUNT(*) AS n FROM marketing_events GROUP BY event, variant ORDER BY n DESC')
+    .all();
+  res.json({ funnel: rows });
+});
+
+// Aggregate landing-page stats band (seeded demo numbers + real funded rows).
+app.get('/api/stats/landing', (_req, res) => {
+  const funded = db.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(requested_amount),0) AS amt FROM applications WHERE funded_at IS NOT NULL').get() as { n: number; amt: number };
+  res.json({
+    totalAdvanced: 4_812_350 + funded.amt,
+    members: 23_400 + funded.n,
+    avgMinutesToFund: 4,
+    rating: 4.8,
+  });
+});
+
 app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'flash-cash-server', mode: 'demo' }));
 
 // Serve the built client in production mode, with SPA fallback.

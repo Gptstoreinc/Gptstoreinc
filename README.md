@@ -51,8 +51,28 @@ decisioning simulation), repayment schedule with auto-pay toggle, build-credit m
 simulated push/SMS notification feed.
 
 **Server** — Express + SQLite with `applications`, `applicant_pii_vault` (encrypted),
-`application_audit_log` (immutable trail of every touch), and `otp_codes` tables; rate
-limiting on write endpoints; mock routers for Plaid/cards/credit/OTP under `/api/mock/*`.
+`application_audit_log` (immutable trail of every touch), `otp_codes`, and
+`marketing_events` tables; rate limiting on write endpoints; mock routers for
+Plaid/cards/credit/OTP under `/api/mock/*`.
+
+**Visual FX layer** — animated hero backdrop (drifting gold aurora, counter-rotating
+guilloche rosettes, floating currency glyphs), holographic 3D-tilt "advance card" prop,
+gold-foil shimmer text and button sheen, live funding ticker tape, count-up stats band,
+glassmorphism panels with gradient edges, scroll-reveal sections, and full
+`prefers-reduced-motion` support.
+
+**Advanced SEO** — per-route title/description/canonical/OG/Twitter meta (no helmet
+dependency), `FinancialProduct` + `Organization` + `FAQPage` + `BreadcrumbList` JSON-LD,
+51 indexable geo landing pages at `/cash-advance/[state]` (state-regulated availability,
+age floors, max amounts, internal-link hub + footer links), `robots.txt`, `sitemap.xml`
+(53 URLs), and a PWA `site.webmanifest`.
+
+**Conversion/marketing layer** — first-party funnel analytics (`/api/track` +
+`marketing_events`: UTM capture, anonymous visitor id, events from page view → step views
+→ submit; rollup at `/api/track/summary`), sticky 50/50 headline A/B test (speed vs cost
+framing), same-day-cutoff countdown chip, exit-intent recovery modal, abandoned-application
+resume banner, simulated social-proof funding toasts and ticker (labeled as demo), mobile
+sticky CTA, and per-step "time left" nudges in the wizard.
 
 ## Brand
 

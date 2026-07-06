@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /apply
+Disallow: /status/
+
+Sitemap: https://flashcash.example/sitemap.xml

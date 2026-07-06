@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';
+import { track } from '../../lib/track';
 import { useWizard } from '../../store/wizard';
 import SecurityBadge from '../../components/SecurityBadge';
 import PlaidLinkModal, { type PlaidResult } from '../../components/mocks/PlaidLinkModal';
@@ -87,6 +88,7 @@ export default function Step4() {
         creditScore: step4.creditScore,
       });
       await api.post(`/api/applications/${applicationId}/submit`);
+      track('application_submitted', { hasCard: Boolean(step4.cardToken) });
       const id = applicationId!;
       reset();
       navigate(`/status/${id}`);

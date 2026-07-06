@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { useState } from 'react';
 import { api } from '../../lib/api';
 import { computeFee, money, daysUntil, equivalentApr } from '../../lib/fees';
+import { track } from '../../lib/track';
 import { useWizard } from '../../store/wizard';
 
 const PURPOSES = [
@@ -55,6 +56,7 @@ export default function Step1() {
     setServerError(null);
     try {
       await api.patch(`/api/applications/${applicationId}/step/1`, data);
+      track('step_complete', { step: 1, amount: data.amount, purpose: data.purpose });
       saveStep(1, data);
       goToStep(2);
     } catch (e) {

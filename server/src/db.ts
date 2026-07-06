@@ -62,6 +62,19 @@ CREATE TABLE IF NOT EXISTS application_audit_log (
   created_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS marketing_events (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  visitor      TEXT,
+  event        TEXT NOT NULL,
+  variant      TEXT,
+  path         TEXT,
+  utm_source   TEXT,
+  utm_medium   TEXT,
+  utm_campaign TEXT,
+  props        TEXT,               -- JSON blob of event-specific fields
+  created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS otp_codes (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   application_id TEXT NOT NULL,
